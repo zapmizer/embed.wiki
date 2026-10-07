@@ -35,7 +35,7 @@ As mesmas de [`createInbox`](Caixa-de-entrada#opções), sem `container` e `pers
 | --- | --- |
 | `element` | A `div` fixa. Contém o container do iframe e o `overlay`. |
 | `overlay` | Uma `div` depois do iframe, para o app desenhar carregando e erro por cima dele. |
-| `state` | O `EmbedState` atual. Antes do primeiro `attach`, `closed`. |
+| `state` | O `EmbedState` atual. Antes do primeiro `attach`, `closed`; o `onState` não é chamado na criação. |
 | `person` | A pessoa da caixa atual. |
 
 A lib não estiliza o iframe nem o `overlay`. Os dois precisam de `position: absolute; inset: 0`: no iframe, pelo `frame.configure`; no `overlay`, direto no elemento. `role`, `aria-label` e `z-index` também ficam com o app.
@@ -55,7 +55,7 @@ Com `pointer-events: none` no `overlay`, ligue `pointer-events` no conteúdo que
 - `attach(slot, person)` mostra o host sobre o slot e marca a caixa como visível. Se a caixa já existe para a mesma pessoa, ela volta pronta, sem sessão nova.
 - `attach` com outra `person` descarta a caixa anterior e abre uma para a pessoa nova.
 - `detach(slot)` esconde o host (`visibility: hidden`, `pointer-events: none`, `inert`, `aria-hidden`) com o iframe vivo, e marca a caixa como oculta (veja [`setVisible`](Caixa-de-entrada#setvisible)). Um `detach` de um slot que não é o atual é ignorado.
-- Depois de `idleMs` oculta, a caixa é descartada. A retomada fica guardada, então a próxima visita volta sem sessão nova enquanto ela valer.
+- Depois de `idleMs` oculta, a caixa é descartada e o host publica `closed`. A retomada fica guardada, então a próxima visita volta sem sessão nova enquanto ela valer.
 
 ## Seguindo o slot
 
@@ -67,4 +67,19 @@ O host segue o slot por `ResizeObserver` e pelos eventos `resize` e `scroll` da 
 - Um keepalive `401/419` ou o [logout](Logout-e-multi-aba) também fecham o host, e esses apagam a retomada.
 - `destroy()` fecha, tira o `element` do `body` e para de ouvir a janela. Chamadas depois dele são ignoradas.
 
-Com o host `closed`, o `overlay` some junto. Para avisar que a sessão caiu, desenhe na própria página, lendo `host.state` ou o `onState`.
+Com o host `closed`, o `overlay` some junto. O estado `closed` é o mesmo para todo motivo (logout, keepalive `401/419`, 30 min oculto, `close()`). Para avisar que a sessão do app caiu, guarde essa informação no `keepAlive` e desenhe o aviso na própria página:
+
+```ts
+let appSessionLost = false
+
+const keepAlive: KeepAlive = async () => {
+  const response = await fetch('/atendimento/keepalive')
+
+  if (!response.ok) {
+    appSessionLost = response.status === 401 || response.status === 419
+    throw { status: response.status }
+  }
+}
+```
+
+O aviso vale para o keepalive. Um `401/419` do `openSession` não fecha nada: vira o erro `app_session_expired`, com o botão de recarregar. Depois de um novo login sem recarregar a página, zere a marca.
