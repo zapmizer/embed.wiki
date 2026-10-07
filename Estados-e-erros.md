@@ -64,7 +64,7 @@ A reabertura automática é da lib e nunca depende da `action`. `retryAfter`, qu
 | `rejected` | `null` | A abertura foi recusada. Avise o suporte. | Backend. |
 | `customer_without_phone` | `null` | Cadastre um telefone para ver a conversa. | Backend do app, antes de chamar a API. |
 
-"Backend" quer dizer o `code` que o [endpoint de sessão](Backend) devolveu, em geral o `error` da API repassado.
+"Backend" quer dizer o `code` que o [endpoint de sessão](Backend-o-endpoint-de-sessão) devolveu, em geral o `error` da API repassado.
 
 Um `code` fora da tabela chega como veio, com `action: null` e sem texto em `defaultMessages`. Tenha um texto genérico para ele:
 
@@ -81,4 +81,4 @@ const text = defaultMessages[state.code] ?? 'Não foi possível abrir. Avise o s
 3. `code` preenchido → o `code`;
 4. senão → `unavailable`.
 
-Por isso o backend do app nunca deve devolver `401` para um problema da integração. Veja [os três ajustes](Backend#os-três-ajustes).
+Por isso o backend do app nunca deve devolver `401` para um problema da integração. Veja [os três ajustes](Backend-o-endpoint-de-sessão#os-três-ajustes).

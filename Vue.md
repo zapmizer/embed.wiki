@@ -6,7 +6,7 @@
 
 ## Caixa: `useInboxHost` e `useInboxSlot`
 
-O [host persistente](Caixa-em-SPA) nasce na raiz do app, uma vez, e cada tela de atendimento só declara o slot.
+O [host persistente](Caixa-em-SPA-host-persistente) nasce na raiz do app, uma vez, e cada tela de atendimento só declara o slot.
 
 Na raiz:
 

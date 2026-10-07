@@ -2,7 +2,7 @@
 
 # Caixa de entrada
 
-A caixa de entrada é o atendimento inteiro do WhatsApp dentro do app. Esta página cobre `createInbox`, que serve a uma página sem SPA: a caixa vive enquanto a página está aberta. Num SPA, use o [host persistente](Caixa-em-SPA), que é construído sobre `createInbox` e aceita as mesmas opções. Exemplo completo: [`examples/vanilla/inbox.ts`](https://github.com/zapmizer/embed/blob/main/examples/vanilla/inbox.ts).
+A caixa de entrada é o atendimento inteiro do WhatsApp dentro do app. Esta página cobre `createInbox`, que serve a uma página sem SPA: a caixa vive enquanto a página está aberta. Num SPA, use o [host persistente](Caixa-em-SPA-host-persistente), que é construído sobre `createInbox` e aceita as mesmas opções. Exemplo completo: [`examples/vanilla/inbox.ts`](https://github.com/zapmizer/embed/blob/main/examples/vanilla/inbox.ts).
 
 ```ts
 import { createInbox } from '@zapmizer/embed/inbox'

@@ -1,10 +1,10 @@
 **[@zapmizer/embed](Home)**
 
 - [Começando](Começando)
-- [Backend](Backend)
+- [Backend: o endpoint de sessão](Backend-o-endpoint-de-sessão)
 - [Conversa](Conversa)
 - [Caixa de entrada](Caixa-de-entrada)
-- [Caixa em SPA](Caixa-em-SPA)
+- [Caixa em SPA (host persistente)](Caixa-em-SPA-host-persistente)
 - [Vue](Vue)
 - [Logout e multi-aba](Logout-e-multi-aba)
 - [Estados e erros](Estados-e-erros)

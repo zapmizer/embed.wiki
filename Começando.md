@@ -27,7 +27,7 @@ Cada módulo tem o seu caminho; não existe import da raiz.
 
 ## As três peças
 
-1. **O endpoint de sessão, no servidor do app.** Ele chama a API com a chave da integração e devolve `{ url, origin, resume_url?, resume_until? }` ao navegador. A chave nunca vai para o front. Veja [Backend](Backend).
+1. **O endpoint de sessão, no servidor do app.** Ele chama a API com a chave da integração e devolve `{ url, origin, resume_url?, resume_until? }` ao navegador. A chave nunca vai para o front. Veja [Backend](Backend-o-endpoint-de-sessão).
 2. **`openSession`, no front.** Uma função sem argumentos que chama esse endpoint e resolve com o corpo da resposta, ou rejeita com `{ status, code, retryAfter? }`.
 3. **O embed.** `createConversation`, `createInbox` ou `createInboxHost` recebem o `openSession`, montam o iframe e avisam o app a cada mudança de estado.
 
@@ -74,6 +74,6 @@ Um `onState`, `onResize` ou `onMessageSent` que lança não quebra a lib. O esta
 
 ## Próximos passos
 
-- [Backend](Backend), antes de tudo.
+- [Backend](Backend-o-endpoint-de-sessão), antes de tudo.
 - [Conversa](Conversa) ou [Caixa de entrada](Caixa-de-entrada), conforme a tela.
 - [Estados e erros](Estados-e-erros), para desenhar carregando e erro.

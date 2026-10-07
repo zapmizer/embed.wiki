@@ -29,7 +29,7 @@ conversation.destroy()
 | --- | --- | --- |
 | `container` | sim | Elemento onde o iframe é inserido. |
 | `brand` | sim | `'zapmizer'`. Veja [o `brand`](Começando#o-brand). |
-| `openSession` | sim | Pede uma sessão ao backend do app. Veja [Backend](Backend). |
+| `openSession` | sim | Pede uma sessão ao backend do app. Veja [Backend](Backend-o-endpoint-de-sessão). |
 | `onState` | sim | Recebe cada `EmbedState`. Veja [Estados e erros](Estados-e-erros). |
 | `onResize` | não | Recebe a altura do conteúdo, crua, em pixels. |
 | `onMessageSent` | não | Recebe o `message_id` da mensagem que o atendente mandou. |
